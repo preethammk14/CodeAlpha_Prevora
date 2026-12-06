@@ -1,0 +1,6 @@
+{
+  "name": "Connectly",
+  "description": "A clean, modern visual social network for sharing photography, everyday moments, and creative stories in real time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

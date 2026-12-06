@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public user profile document stored at users/{uid}. Contains no PII (email is isolated in users/{uid}/private/info).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "nameLower": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_.]+$"
+        },
+        "usernameLower": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_.]+$"
+        },
+        "bio": { "type": "string", "maxLength": 240 },
+        "website": { "type": "string", "maxLength": 200 },
+        "avatarUrl": { "type": "string", "maxLength": 800 },
+        "coverUrl": { "type": "string", "maxLength": 800 },
+        "vibeEmoji": { "type": "string", "maxLength": 16 },
+        "vibeText": { "type": "string", "maxLength": 60 },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["violet", "pink", "orange", "emerald", "sky"]
+        },
+        "interests": {
+          "type": "array",
+          "description": "Up to 12 selected creative interests."
+        },
+        "onboardingDone": { "type": "boolean" },
+        "postsCount": { "type": "integer" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "name",
+        "nameLower",
+        "username",
+        "usernameLower",
+        "bio",
+        "website",
+        "avatarUrl",
+        "coverUrl",
+        "postsCount",
+        "followersCount",
+        "followingCount",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document stored at users/{uid}/private/info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Atomic unique handle reservation stored at usernames/{usernameLower}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "UserCollection": {
+      "title": "UserCollection",
+      "description": "Private saved-post collection stored at users/{uid}/collections/{collectionId}.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "postIds": { "type": "array", "description": "Up to 100 saved post IDs." },
+        "coverImageUrl": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "postIds", "coverImageUrl", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post stored at posts/{postId}.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 800 },
+        "caption": { "type": "string", "maxLength": 2200 },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "mood": {
+          "type": "string",
+          "enum": ["", "happy", "inspired", "chill", "curious", "excited", "grateful"]
+        },
+        "promptTag": { "type": "string", "maxLength": 80 },
+        "hashtags": { "type": "array", "description": "Up to 10 lowercase hashtags." },
+        "reactionCounts": { "type": "object", "description": "Map of reaction key to count." },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorUsername",
+        "authorName",
+        "authorAvatarUrl",
+        "caption",
+        "imageUrl",
+        "likesCount",
+        "commentsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Reaction marker stored at posts/{postId}/likes/{uid}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reaction": {
+          "type": "string",
+          "enum": ["love", "spark", "fire", "inspired", "clap"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment stored at posts/{postId}/comments/{commentId}.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 800 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorUsername", "authorAvatarUrl", "text", "createdAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directional follower/following edge.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "avatarUrl": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "targetUid", "username", "name", "avatarUrl", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time notification stored at users/{uid}/notifications/{notificationId}.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUsername": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "actorAvatarUrl": { "type": "string", "maxLength": 800 },
+        "type": { "type": "string", "enum": ["follow", "like", "comment"] },
+        "postId": { "type": "string", "maxLength": 128 },
+        "postPreviewText": { "type": "string", "maxLength": 120 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorUsername", "actorAvatarUrl", "type", "postId", "postPreviewText", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public profile records." },
+    "/users/{uid}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Owner-only private PII." },
+    "/users/{uid}/collections/{collectionId}": { "schema": { "$ref": "#/entities/UserCollection" }, "description": "Private saved-post collections." },
+    "/usernames/{usernameLower}": { "schema": { "$ref": "#/entities/UsernameReservation" }, "description": "Unique username registry." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "Posts with mood, prompt, hashtags, and reactions." },
+    "/posts/{postId}/likes/{uid}": { "schema": { "$ref": "#/entities/PostLike" }, "description": "Per-user reaction markers." },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/PostComment" }, "description": "Post comments." },
+    "/users/{uid}/followers/{followerUid}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Followers of user." },
+    "/users/{uid}/following/{targetUid}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Users followed by user." },
+    "/users/{uid}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Real-time notifications." }
+  }
+}
